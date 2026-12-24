@@ -88,7 +88,35 @@ describe("CodeSociety website", () => {
     ).not.toBeNull();
   });
 
-  it("shows the verified founding team and Discord channel groups", () => {
+  it("closes the mobile menu with Escape and returns focus to its button", async () => {
+    const button = container.querySelector<HTMLButtonElement>(".menu-toggle")!;
+    await act(async () => button.click());
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    await act(async () =>
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })),
+    );
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(button);
+  });
+
+  it("recovers from a failed GitHub request when the visitor retries", async () => {
+    await act(async () => root.unmount());
+    vi.mocked(fetch).mockRejectedValueOnce(new Error("Network unavailable"));
+    root = createRoot(container);
+    await act(async () => root.render(<App />));
+    expect(container.textContent).toContain(
+      "Projects are temporarily unavailable.",
+    );
+    await act(async () =>
+      container.querySelector<HTMLButtonElement>(".repo-retry")!.click(),
+    );
+    expect(container.textContent).toContain(
+      "No public projects are listed yet.",
+    );
+    expect(container.querySelector(".repo-retry")).toBeNull();
+  });
+
+  it("shows the supplied founding team and Discord channel groups", () => {
     for (const founder of [
       "Edouard",
       "Adriaan Mol",

@@ -142,12 +142,18 @@ function External({
 }
 
 function ProjectExplorer() {
+  const [attempt, setAttempt] = useState(0);
   const [repos, setRepos] = useState<Repo[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
     "loading",
   );
   useEffect(() => {
     const controller = new AbortController();
+    let active = true;
+    const timeout = window.setTimeout(() => {
+      if (active) setStatus("error");
+      controller.abort();
+    }, 10000);
     fetch(
       "https://api.github.com/orgs/KodeSociety/repos?sort=updated&per_page=6",
       {
@@ -160,26 +166,65 @@ function ProjectExplorer() {
         return r.json();
       })
       .then((data: Repo[]) => {
-        setRepos(data);
+        if (!active || controller.signal.aborted) return;
+        if (!Array.isArray(data))
+          throw new Error("Invalid repository response");
+        setRepos(
+          data.filter(
+            (repo) =>
+              typeof repo.name === "string" &&
+              typeof repo.html_url === "string" &&
+              repo.html_url.startsWith("https://github.com/KodeSociety/") &&
+              (repo.description === null ||
+                typeof repo.description === "string") &&
+              (repo.language === null || typeof repo.language === "string") &&
+              typeof repo.stargazers_count === "number",
+          ),
+        );
         setStatus("ready");
       })
       .catch((error: Error) => {
-        if (error.name !== "AbortError") setStatus("error");
-      });
-    return () => controller.abort();
-  }, []);
+        if (active && error.name !== "AbortError") setStatus("error");
+      })
+      .finally(() => window.clearTimeout(timeout));
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [attempt]);
   if (status === "loading")
-    return <div className="repo-empty">Loading public work from GitHub…</div>;
+    return (
+      <div className="repo-empty" role="status">
+        Loading public work from GitHub…
+      </div>
+    );
   if (status === "error" || repos.length === 0)
     return (
-      <div className="repo-empty">
+      <div className="repo-empty" role="status">
         <Github size={24} />
         <h3>
           {status === "error"
             ? "Projects are temporarily unavailable."
             : "No public projects are listed yet."}
         </h3>
-        <p>Our public work will appear here as it is shared.</p>
+        <p>
+          {status === "error"
+            ? "We couldn't load GitHub right now. Try again or browse the organization directly."
+            : "Our public work will appear here as it is shared."}
+        </p>
+        {status === "error" && (
+          <button
+            className="button button-ink repo-retry"
+            type="button"
+            onClick={() => {
+              setStatus("loading");
+              setAttempt((value) => value + 1);
+            }}
+          >
+            Try again
+          </button>
+        )}
         <a href={github} target="_blank" rel="noreferrer">
           View the GitHub organization <ArrowUpRight size={16} />
         </a>
@@ -214,7 +259,27 @@ function ProjectExplorer() {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const main = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const close = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth > 1000) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (
@@ -276,6 +341,7 @@ function App() {
             </a>
           </nav>
           <button
+            ref={menuButton}
             className="menu-toggle"
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -287,7 +353,7 @@ function App() {
           </button>
         </div>
       </header>
-      <main id="main-content" ref={main}>
+      <main id="main-content" ref={main} tabIndex={-1}>
         <section className="hero" id="home" aria-labelledby="hero-title">
           <h1 id="hero-title">
             <span className="hero-line">
@@ -492,7 +558,7 @@ function App() {
                 </p>
                 <External>Follow announcements</External>
               </div>
-              <span className="events-index">CS / LIVE</span>
+              <span className="events-index">DATES / TO BE ANNOUNCED</span>
             </div>
           </div>
         </section>
@@ -521,6 +587,32 @@ function App() {
                   Find community links <ArrowUpRight size={17} />
                 </MagneticLink>
               </div>
+            </div>
+            <div className="about-principles community-start">
+              <article>
+                <span>01 / SAY HELLO</span>
+                <h3>Introduce yourself</h3>
+                <p>
+                  Use #introductions on Discord to share your interests, what
+                  you're learning, and what you'd like to build.
+                </p>
+              </article>
+              <article>
+                <span>02 / GET INVOLVED</span>
+                <h3>Find your first contribution</h3>
+                <p>
+                  Explore our public repositories and #project-collaboration.
+                  Start with a question, documentation, or a small improvement.
+                </p>
+              </article>
+              <article>
+                <span>03 / KEEP GROWING</span>
+                <h3>Ask for feedback</h3>
+                <p>
+                  Bring a specific question to #help-and-support or #mentorship,
+                  and share your progress in #showcase.
+                </p>
+              </article>
             </div>
             <div className="list-heading">
               <span>THE PEOPLE BEHIND CODESOCIETY</span>
@@ -641,7 +733,7 @@ function App() {
               </div>
             </div>
             <div className="journal-foot">
-              <span>CURIOUS BY NATURE</span>
+              <span>ARTICLES COMING SOON</span>
               <span>CONNECTED BY CODE</span>
               <span>BUILT IN THE OPEN</span>
             </div>
