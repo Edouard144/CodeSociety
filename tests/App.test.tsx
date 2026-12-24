@@ -92,7 +92,7 @@ describe("CodeSociety website", () => {
     for (const founder of [
       "Edouard",
       "Adriaan Mol",
-      "Özlem Türeci",
+      "Lukas Hartmann",
       "Nayani Srishti",
     ]) {
       expect(container.textContent).toContain(founder);
