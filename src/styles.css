@@ -51,10 +51,6 @@ button {
 .container,
 .header-inner,
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(30px, 4vw, 60px);
   width: min(100% - 96px, 1380px);
   margin-inline: auto;
 }
@@ -131,6 +127,10 @@ button {
   padding: 8px;
 }
 .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(30px, 4vw, 60px);
   margin-block: 24px 0;
   padding: clamp(30px, 5.5vw, 80px);
   background: #e9ebdf;
@@ -177,7 +177,10 @@ h2 {
   margin: 0;
   position: relative;
 }
-.hero-scene::after {
+.hero-image-frame {
+  position: relative;
+}
+.hero-image-frame::after {
   content: "";
   position: absolute;
   inset: 7px -7px -7px 7px;
@@ -195,7 +198,7 @@ h2 {
   z-index: 1;
 }
 .hero-scene figcaption {
-  margin-top: 11px;
+  margin-top: 18px;
   font: 500 9px var(--mono);
   letter-spacing: 0.08em;
   color: #69766c;
