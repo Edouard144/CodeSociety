@@ -357,6 +357,36 @@ function App() {
                 </a>
               </div>
             </div>
+            <div
+              className="about-principles"
+              aria-label="What guides CodeSociety"
+              data-reveal
+            >
+              <article>
+                <span>01 / OUR ROOTS</span>
+                <h3>Founded in Kigali</h3>
+                <p>
+                  Our community started in Kigali, Rwanda, with a vision to
+                  connect developers around the world.
+                </p>
+              </article>
+              <article>
+                <span>02 / OUR PRACTICE</span>
+                <h3>Build in the open</h3>
+                <p>
+                  Share ideas, contribute to open source, and turn what we learn
+                  into useful projects together.
+                </p>
+              </article>
+              <article>
+                <span>03 / OUR CULTURE</span>
+                <h3>Learn together</h3>
+                <p>
+                  Ask questions, exchange feedback, and grow through mentorship
+                  and hands-on collaboration.
+                </p>
+              </article>
+            </div>
             <div className="practices">
               <div className="practice-heading">
                 <h3>What we work on</h3>
