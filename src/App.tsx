@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { MagneticLink } from "./MagneticLink";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -212,7 +213,36 @@ function ProjectExplorer() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const main = useRef<HTMLElement>(null);
   const close = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      !window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches
+    ) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-in");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px 72px 0px" },
+    );
+
+    main.current?.querySelectorAll("[data-reveal]").forEach((element) => {
+      observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -257,18 +287,18 @@ function App() {
           </button>
         </div>
       </header>
-      <main id="main-content">
+      <main id="main-content" ref={main}>
         <section className="hero" id="home" aria-labelledby="hero-title">
-          <div className="hero-heading">
-            <p className="eyebrow">
-              <span className="eyebrow-dot" /> A GLOBAL DEVELOPER COMMUNITY
-            </p>
-            <h1 id="hero-title">
-              Good things
-              <br />
-              get built <em>together.</em>
-            </h1>
-          </div>
+          <h1 id="hero-title">
+            <span className="hero-line">
+              <span>Good things</span>
+            </span>{" "}
+            <span className="hero-line">
+              <span>
+                get built <em>together.</em>
+              </span>
+            </span>
+          </h1>
           <div className="hero-bottom">
             <p>
               Founded in Rwanda, CodeSociety brings engineers and curious
@@ -276,9 +306,9 @@ function App() {
               open.
             </p>
             <div className="hero-actions">
-              <a className="button button-ink" href="#about">
+              <MagneticLink className="button button-ink" href="#about">
                 Discover CodeSociety <ArrowUpRight size={17} />
-              </a>
+              </MagneticLink>
               <a
                 className="inline-link"
                 href={github}
@@ -293,7 +323,7 @@ function App() {
         <section className="section about-section" id="about">
           <div className="container">
             <Label number="01 / ABOUT">A PLACE TO BUILD WITH OTHERS</Label>
-            <div className="split-intro">
+            <div className="split-intro" data-reveal>
               <h2>
                 Progress is
                 <br />
@@ -315,26 +345,27 @@ function App() {
                 </a>
               </div>
             </div>
-            <div className="list-heading">
-              <span>WHAT WE WORK ON</span>
-              <span>FIVE CONNECTED PRACTICES</span>
-            </div>
-            <div className="discipline-list">
-              {pillars.map(([number, title, description]) => (
-                <div className="discipline" key={number}>
-                  <span>{number}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                  <ArrowUpRight size={19} />
-                </div>
-              ))}
+            <div className="practices">
+              <div className="practice-heading">
+                <h3>What we work on</h3>
+                <div className="practice-progress" aria-hidden="true" />
+              </div>
+              <div className="discipline-list">
+                {pillars.map(([number, title, description]) => (
+                  <div className="discipline" key={number}>
+                    <span>{number}</span>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
         <section className="section projects-section" id="projects">
           <div className="container">
             <Label number="02 / OPEN SOURCE">REAL WORK, OUT IN THE OPEN</Label>
-            <div className="split-intro">
+            <div className="split-intro" data-reveal>
               <h2>
                 Built in public.
                 <br />
@@ -355,7 +386,7 @@ function App() {
         <section className="section learning-section" id="learning">
           <div className="container">
             <Label number="03 / LEARNING">FOLLOW YOUR CURIOSITY</Label>
-            <div className="learning-layout">
+            <div className="learning-layout" data-reveal>
               <div>
                 <h2>
                   Keep learning.
@@ -402,7 +433,7 @@ function App() {
         <section className="section events-section" id="events">
           <div className="container">
             <Label number="04 / EVENTS">THE CONVERSATION CONTINUES</Label>
-            <div className="events-layout">
+            <div className="events-layout" data-reveal>
               <div className="events-icon">
                 <CalendarDays size={42} strokeWidth={1.3} />
               </div>
@@ -426,7 +457,7 @@ function App() {
         <section className="section community-section" id="community">
           <div className="container">
             <Label number="05 / COMMUNITY">PEOPLE ARE THE POINT</Label>
-            <div className="split-intro">
+            <div className="split-intro" data-reveal>
               <h2>
                 Find your people.
                 <br />
@@ -439,14 +470,14 @@ function App() {
                   learning, collaboration, mentorship, and the everyday
                   conversations between them.
                 </p>
-                <a
+                <MagneticLink
                   className="button button-blue"
                   href={github}
                   target="_blank"
                   rel="noreferrer"
                 >
                   Find community links <ArrowUpRight size={17} />
-                </a>
+                </MagneticLink>
               </div>
             </div>
             <div className="list-heading">
@@ -455,7 +486,7 @@ function App() {
             </div>
             <div className="founder-grid">
               {founders.map((f) => (
-                <article className="founder-card" key={f.name}>
+                <article className="founder-card" key={f.name} data-reveal>
                   <div className="founder-photo">
                     <img
                       src={photo(f.image)}
@@ -472,22 +503,6 @@ function App() {
                   <p className="founder-bio">{f.bio}</p>
                 </article>
               ))}
-            </div>
-            <div className="member-note">
-              <img
-                src={photo("Joshua.jpg")}
-                alt="Portrait supplied for Joshua"
-                loading="lazy"
-              />
-              <div>
-                <span>FOUNDING COMMUNITY MEMBER</span>
-                <h3>Joshua</h3>
-                <p>
-                  A computer science student focused on Python, AI, and
-                  retrieval-augmented generation systems. Interested in building
-                  real projects with the community.
-                </p>
-              </div>
             </div>
             <div className="discord-panel">
               <div className="discord-intro">
@@ -531,7 +546,7 @@ function App() {
         <section className="section journal-section" id="blog">
           <div className="container">
             <Label number="06 / JOURNAL">IDEAS, SHARED OPENLY</Label>
-            <div className="split-intro">
+            <div className="split-intro" data-reveal>
               <h2>
                 What we learn
                 <br />
@@ -556,7 +571,7 @@ function App() {
         <section className="section partners-section" id="partners">
           <div className="container">
             <Label number="07 / PARTNERSHIPS">WORK WITH CODESOCIETY</Label>
-            <div className="split-intro">
+            <div className="split-intro" data-reveal>
               <h2>
                 Let's build
                 <br />
@@ -568,9 +583,9 @@ function App() {
                   open collaboration, and a stronger global engineering
                   community. If our work aligns, we would like to hear from you.
                 </p>
-                <a className="button button-ink" href="#contact">
+                <MagneticLink className="button button-ink" href="#contact">
                   Start a conversation <ArrowUpRight size={17} />
-                </a>
+                </MagneticLink>
               </div>
             </div>
           </div>
@@ -578,7 +593,7 @@ function App() {
         <section className="section contact-section" id="contact">
           <div className="container">
             <Label number="08 / CONTACT">START HERE</Label>
-            <div className="split-intro">
+            <div className="split-intro" data-reveal>
               <h2>
                 Have an idea?
                 <br />
