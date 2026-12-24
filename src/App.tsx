@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 const github = "https://github.com/KodeSociety";
+const whatsapp = "https://wa.me/250791980789";
 const photo = (name: string) =>
   `${import.meta.env.BASE_URL}assets/founder/${name}`;
 const nav = [
@@ -73,8 +74,8 @@ const founders = [
     name: "Lukas Hartmann",
     role: "Co-founder",
     location: "Dortmund, Germany",
-    focus: "Engineering focus to confirm",
-    bio: "Co-founder profile details to be confirmed.",
+    focus: "Software engineering",
+    bio: "Helping build a global community for developers from Dortmund, Germany.",
     image: "ozlem.jpg",
   },
   {
@@ -773,16 +774,16 @@ function App() {
               <div>
                 <p>
                   Questions, collaborations, and partnership ideas are welcome.
-                  Until an official contact address is published, connect
-                  through the CodeSociety GitHub organization.
+                  Message CodeSociety on WhatsApp at +250 791 980 789 to get in
+                  touch.
                 </p>
                 <a
                   className="contact-link"
-                  href={github}
+                  href={whatsapp}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  github.com/KodeSociety <ArrowUpRight size={25} />
+                  Chat on WhatsApp <ArrowUpRight size={25} />
                 </a>
               </div>
             </div>
@@ -809,6 +810,9 @@ function App() {
             </div>
             <nav className="social-links" aria-label="Social media">
               <span>FOLLOW CODESOCIETY</span>
+              <a href={whatsapp} target="_blank" rel="noreferrer">
+                WhatsApp <small>+250 791 980 789</small>
+              </a>
               <a
                 href="https://www.linkedin.com/company/kodesociety/"
                 target="_blank"

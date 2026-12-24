@@ -48,4 +48,6 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull r
 - GitHub organization: [github.com/KodeSociety](https://github.com/KodeSociety)
 - Website: [codesociety.space](https://codesociety.space)
 
-The Discord channel directory is based on the channels shared by the community. An official invite URL and contact address have not been published yet, so community and contact links currently point to GitHub.
+Contact CodeSociety on [WhatsApp: +250 791 980 789](https://wa.me/250791980789).
+
+The Discord channel directory is based on the channels shared by the community. An official invite URL has not been supplied yet, so community membership links currently point to GitHub. Contact inquiries go directly to WhatsApp.
