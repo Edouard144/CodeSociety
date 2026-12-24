@@ -299,6 +299,16 @@ function App() {
               </span>
             </span>
           </h1>
+          <figure className="hero-scene">
+            <img
+              src={`${import.meta.env.BASE_URL}assets/hero/codesociety-session.jpeg`}
+              alt="CodeSociety developers collaborating during a Kigali build night"
+              width={1344}
+              height={756}
+              fetchPriority="high"
+            />
+            <figcaption>KIGALI / BUILD NIGHT</figcaption>
+          </figure>
           <div className="hero-bottom">
             <p>
               Founded in Rwanda, CodeSociety brings engineers and curious
