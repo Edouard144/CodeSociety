@@ -56,7 +56,7 @@ const founders = [
   {
     name: "Edouard",
     role: "Founder",
-    location: "Rwanda / Global",
+    location: "Kigali, Rwanda",
     focus: "Backend engineering, AI, developer tools",
     bio: "Started CodeSociety to bring developers together around learning and real projects.",
     image: "Edouard.jpg",
@@ -70,11 +70,11 @@ const founders = [
     image: "Adriaan.jpg",
   },
   {
-    name: "Özlem Türeci",
+    name: "Lukas Hartmann",
     role: "Co-founder",
     location: "Dortmund, Germany",
-    focus: "Software engineering and developer tools",
-    bio: "Focused on developer tools and a collaborative space for engineers at every level.",
+    focus: "Engineering focus to confirm",
+    bio: "Co-founder profile details to be confirmed.",
     image: "ozlem.jpg",
   },
   {
@@ -233,7 +233,7 @@ function App() {
           }
         }
       },
-      { rootMargin: "0px 0px 72px 0px" },
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.15 },
     );
 
     main.current?.querySelectorAll("[data-reveal]").forEach((element) => {
@@ -504,6 +504,43 @@ function App() {
                 </article>
               ))}
             </div>
+            <div className="coach-placeholder" data-reveal>
+              <div>
+                <span className="channel-label">ACTIVE COACHES</span>
+                <h3>Learn with people who build.</h3>
+                <p>
+                  Sample profiles for layout preview. Coach names and
+                  specialties are dummy data. Replace them with confirmed
+                  details before launch.
+                </p>
+              </div>
+              <div className="coach-slots">
+                {[
+                  {
+                    name: "Amina Niyonsenga",
+                    focus: "Backend engineering · Python",
+                  },
+                  { name: "Samuel Okafor", focus: "Applied AI · RAG systems" },
+                  {
+                    name: "Leila Mensah",
+                    focus: "Systems · Cloud infrastructure",
+                  },
+                ].map((coach) => (
+                  <article key={coach.name}>
+                    <div
+                      className="coach-photo-placeholder"
+                      aria-label={`Photo placeholder for ${coach.name}`}
+                    >
+                      PHOTO TO ADD
+                    </div>
+                    <span>SAMPLE PROFILE</span>
+                    <strong>{coach.name}</strong>
+                    <small>{coach.focus}</small>
+                    <small>Available on Discord · placeholder</small>
+                  </article>
+                ))}
+              </div>
+            </div>
             <div className="discord-panel">
               <div className="discord-intro">
                 <span>INSIDE THE COMMUNITY</span>
@@ -636,6 +673,30 @@ function App() {
               <a href="#community">Community</a>
               <a href="#contact">Contact</a>
             </div>
+            <nav className="social-links" aria-label="Social media">
+              <span>FOLLOW CODESOCIETY</span>
+              <a
+                href="https://www.linkedin.com/company/kodesociety/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn <small>KodeSociety · unverified</small>
+              </a>
+              <a
+                href="https://x.com/KodeSociety"
+                target="_blank"
+                rel="noreferrer"
+              >
+                X <small>@KodeSociety · unverified</small>
+              </a>
+              <a
+                href="https://www.instagram.com/kodesociety/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Instagram <small>@KodeSociety · unverified</small>
+              </a>
+            </nav>
             <a className="footer-return" href="#home">
               BACK TO TOP <ArrowRight size={16} />
             </a>
