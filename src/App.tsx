@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import {
-  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   Asterisk,
@@ -260,58 +259,36 @@ function App() {
       </header>
       <main id="main-content">
         <section className="hero" id="home" aria-labelledby="hero-title">
-          <div className="hero-topline">
-            <span>INDEPENDENT MINDS. SHARED DIRECTION.</span>
-            <span>FOUNDED IN RWANDA · OPEN TO THE WORLD</span>
+          <div className="hero-heading">
+            <p className="eyebrow">
+              <span className="eyebrow-dot" /> A GLOBAL DEVELOPER COMMUNITY
+            </p>
+            <h1 id="hero-title">
+              Good things
+              <br />
+              get built <em>together.</em>
+            </h1>
           </div>
-          <div className="hero-grid">
-            <div className="hero-main">
-              <p className="eyebrow">
-                <span className="eyebrow-dot" /> A GLOBAL DEVELOPER COMMUNITY
-              </p>
-              <h1 id="hero-title">
-                Good things
-                <br />
-                get built <em>together.</em>
-              </h1>
-              <div className="hero-bottom">
-                <p>
-                  CodeSociety brings engineers and curious builders together to
-                  learn, make useful things, and grow in the open.
-                </p>
-                <div className="hero-actions">
-                  <a className="button button-ink" href="#about">
-                    Discover CodeSociety <ArrowUpRight size={17} />
-                  </a>
-                  <a
-                    className="inline-link"
-                    href={github}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <Github size={17} /> Explore our GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div className="hero-aside" aria-hidden="true">
-              <div className="hero-aside-top">
-                <span>CS / 001</span>
-                <Mark light />
-              </div>
-              <div className="hero-symbol">
-                C<span>/</span>S
-              </div>
-              <div className="hero-aside-bottom">
-                <span>LEARN</span>
-                <span>BUILD</span>
-                <span>SHARE</span>
-              </div>
+          <div className="hero-bottom">
+            <p>
+              Founded in Rwanda, CodeSociety brings engineers and curious
+              builders together to learn, make useful things, and grow in the
+              open.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-ink" href="#about">
+                Discover CodeSociety <ArrowUpRight size={17} />
+              </a>
+              <a
+                className="inline-link"
+                href={github}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Github size={17} /> Explore our GitHub
+              </a>
             </div>
           </div>
-          <a className="hero-scroll" href="#about">
-            SCROLL TO EXPLORE <ArrowDownRight size={16} />
-          </a>
         </section>
         <section className="section about-section" id="about">
           <div className="container">

@@ -127,15 +127,12 @@ button {
   padding: 8px;
 }
 .hero {
-  padding-top: 21px;
-  padding-bottom: 25px;
+  margin-block: 24px 0;
+  padding: clamp(30px, 5.5vw, 80px);
+  background: #e9ebdf;
 }
-.hero-topline,
 .section-label,
 .list-heading,
-.hero-scroll,
-.hero-aside-top,
-.hero-aside-bottom,
 .events-index,
 .founder-meta,
 .member-note > div > span,
@@ -150,23 +147,8 @@ button {
   font: 500 10px var(--mono);
   letter-spacing: 0.06em;
 }
-.hero-topline {
-  display: flex;
-  justify-content: space-between;
-  color: #667169;
-  margin-bottom: 19px;
-}
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(310px, 0.55fr);
-  min-height: 630px;
-}
-.hero-main {
-  background: #e9ebdf;
-  padding: clamp(36px, 5vw, 80px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+.hero-heading .eyebrow {
+  margin: 0;
 }
 .eyebrow {
   font: 500 10px var(--mono);
@@ -189,10 +171,9 @@ h2 {
   letter-spacing: -0.065em;
 }
 .hero h1 {
-  font-size: clamp(68px, 7.5vw, 126px);
+  font-size: clamp(44px, 8.6vw, 132px);
   line-height: 0.98;
-  margin: 34px 0 60px;
-  max-width: 990px;
+  margin: 28px 0 clamp(32px, 5vw, 68px);
 }
 .hero h1 em {
   font-style: normal;
@@ -201,20 +182,23 @@ h2 {
 .hero-bottom {
   display: flex;
   justify-content: space-between;
-  align-items: end;
-  gap: 30px;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-top: 1px solid #c8cec2;
+  padding-top: 24px;
 }
 .hero-bottom > p {
   font-size: 17px;
   line-height: 1.55;
-  max-width: 380px;
+  max-width: 410px;
   margin: 0;
 }
 .hero-actions {
   display: flex;
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
 }
 .button {
   min-height: 46px;
@@ -251,40 +235,6 @@ h2 {
 .text-link {
   border-bottom: 1px solid currentColor;
   padding-bottom: 5px;
-}
-.hero-aside {
-  background: var(--blue);
-  color: #fff;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-}
-.hero-aside-top,
-.hero-aside-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.hero-symbol {
-  font: 500 clamp(100px, 13vw, 225px)/1 var(--display);
-  letter-spacing: -0.15em;
-  text-align: center;
-  white-space: nowrap;
-}
-.hero-symbol span {
-  font-weight: 400;
-  opacity: 0.55;
-  margin: 0 0.04em;
-}
-.hero-scroll {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-  padding: 20px 0 17px;
-  color: #56625a;
 }
 .section {
   padding: 100px 0 110px;
@@ -773,15 +723,6 @@ h2 {
   .nav > a {
     font-size: 11px;
   }
-  .hero-grid {
-    grid-template-columns: 1.25fr 0.75fr;
-  }
-  .hero-bottom {
-    display: block;
-  }
-  .hero-actions {
-    margin-top: 22px;
-  }
   .founder-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -832,37 +773,12 @@ h2 {
     justify-content: center;
     margin-top: 14px;
   }
-  .hero-topline {
-    font-size: 8px;
-    gap: 10px;
-  }
-  .hero-topline span:last-child {
-    text-align: right;
-  }
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-  .hero-main {
-    min-height: 570px;
-    padding: 32px 26px;
-  }
-  .hero h1 {
-    font-size: clamp(59px, 13vw, 91px);
-    letter-spacing: -0.075em;
-    margin: 35px 0;
+  .hero {
+    margin-top: 16px;
+    padding-inline: clamp(20px, 5vw, 36px);
   }
   .hero-bottom > p {
     font-size: 15px;
-  }
-  .hero-aside {
-    min-height: 185px;
-  }
-  .hero-symbol {
-    font-size: 105px;
-  }
-  .hero-aside-top,
-  .hero-aside-bottom {
-    font-size: 8px;
   }
   .section {
     padding: 68px 0 80px;
@@ -966,12 +882,6 @@ h2 {
   }
 }
 @media (max-width: 420px) {
-  .hero-main {
-    min-height: 570px;
-  }
-  .hero h1 {
-    font-size: 56px;
-  }
   .founder-grid {
     grid-template-columns: 1fr;
   }
