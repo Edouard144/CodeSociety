@@ -1,85 +1,661 @@
-import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Asterisk, BookOpen, Code2, Compass, Github, Globe2, Menu, MoveUpRight, Network, Radio, Sparkles as Spark, Users, X } from 'lucide-react'
+import { useEffect, useState } from "react";
+import {
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  Asterisk,
+  BookOpen,
+  CalendarDays,
+  Github,
+  Menu,
+  Mic2,
+  X,
+} from "lucide-react";
 
+const github = "https://github.com/KodeSociety";
+const photo = (name: string) =>
+  `${import.meta.env.BASE_URL}assets/founder/${name}`;
 const nav = [
-  ['About', 'about'], ['Open source', 'projects'], ['Learn', 'learning'], ['Events', 'events'], ['Community', 'community'], ['Journal', 'blog'], ['Partners', 'partners'], ['Contact', 'contact'],
-]
+  ["About", "about"],
+  ["Projects", "projects"],
+  ["Learning", "learning"],
+  ["Events", "events"],
+  ["Community", "community"],
+  ["Journal", "blog"],
+  ["Partners", "partners"],
+  ["Contact", "contact"],
+] as const;
 const pillars = [
-  { n: '01', title: 'Software engineering', tag: 'CRAFT', text: 'A place to get better at the fundamentals, together. From the first pull request to systems that serve a million.', icon: Code2 },
-  { n: '02', title: 'Artificial intelligence', tag: 'INTELLIGENCE', text: 'Explore the ideas shaping what comes next, and turn thoughtful experiments into useful, responsible tools.', icon: Spark },
-  { n: '03', title: 'Open source', tag: 'IN THE OPEN', text: 'Learn by building in public. Share what you know, improve what exists, and make work that outlives you.', icon: Github },
-  { n: '04', title: 'Mobile development', tag: 'EVERYWHERE', text: 'Design and build experiences that put the power of technology in people’s hands, wherever they are.', icon: Globe2 },
-  { n: '05', title: 'Mentorship', tag: 'TOGETHER', text: 'Progress moves faster when we move together. Find a sounding board, a guide, or someone to learn alongside.', icon: Users },
-]
-type Repo = { name: string; description: string | null; html_url: string; language: string | null; stargazers_count: number; topics?: string[] }
+  [
+    "01",
+    "Software engineering",
+    "Build strong foundations. Write better software. Learn from the people doing the work.",
+  ],
+  [
+    "02",
+    "Artificial intelligence",
+    "Explore useful AI through experiments, shared knowledge, and responsible practice.",
+  ],
+  [
+    "03",
+    "Open source",
+    "Make work visible, invite contributions, and build things that others can carry forward.",
+  ],
+  [
+    "04",
+    "Mobile development",
+    "Create practical experiences for the devices people use every day.",
+  ],
+  [
+    "05",
+    "Mentorship",
+    "Exchange perspective and help the next person move forward.",
+  ],
+] as const;
+const founders = [
+  {
+    name: "Edouard",
+    role: "Founder",
+    location: "Rwanda / Global",
+    focus: "Backend engineering, AI, developer tools",
+    bio: "Started CodeSociety to bring developers together around learning and real projects.",
+    image: "Edouard.jpg",
+  },
+  {
+    name: "Adriaan Mol",
+    role: "Co-founder",
+    location: "Amsterdam, Netherlands",
+    focus: "Embedded systems and connected hardware",
+    bio: "Works across firmware, hardware-software integration, and reliable connected systems.",
+    image: "Adriaan.jpg",
+  },
+  {
+    name: "Özlem Türeci",
+    role: "Co-founder",
+    location: "Dortmund, Germany",
+    focus: "Software engineering and developer tools",
+    bio: "Focused on developer tools and a collaborative space for engineers at every level.",
+    image: "ozlem.jpg",
+  },
+  {
+    name: "Nayani Srishti",
+    role: "Co-founder",
+    location: "Chennai, India",
+    focus: "Security, systems, and resilient infrastructure",
+    bio: "Helps build a disciplined engineering community through projects and mentorship.",
+    image: "Nayani.jpg",
+  },
+];
+const channels = [
+  "general",
+  "introductions",
+  "help-and-support",
+  "learning-resources",
+  "project-collaboration",
+  "opportunities",
+  "mentorship",
+  "showcase",
+  "github-activity",
+];
+type Repo = {
+  name: string;
+  description: string | null;
+  html_url: string;
+  language: string | null;
+  stargazers_count: number;
+};
 
-function Ecosystem({ active }: { active: number }) {
-  return <div className="ecosystem-stage" style={{ '--chapter': active, '--turn': `${active * 8}deg`, '--move': `${active * 7}px`, '--move-negative': `${active * -7}px` } as React.CSSProperties} aria-label="A five-part interconnected ecosystem sculpture">
-    <div className="eco-orbit eco-orbit-one"/><div className="eco-orbit eco-orbit-two"/><div className="eco-orbit eco-orbit-three"/>
-    <div className="eco-links"><i/><i/><i/><i/><i/></div><div className="eco-core"><span>CS</span></div>
-    {['01','02','03','04','05'].map((node, i) => <div className={`eco-node eco-node-${i + 1}`} key={node}><span>{node}</span></div>)}
-    <div className="eco-spark eco-spark-a">✳</div><div className="eco-spark eco-spark-b">✳</div>
-  </div>
+function Mark({ light = false }: { light?: boolean }) {
+  return (
+    <span className={`mark ${light ? "mark-light" : ""}`} aria-hidden="true">
+      <Asterisk size={20} strokeWidth={2.4} />
+    </span>
+  );
+}
+function Label({
+  number,
+  children,
+}: {
+  number: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="section-label">
+      <span>{number}</span>
+      <span>{children}</span>
+    </div>
+  );
+}
+function External({
+  children,
+  href = github,
+}: {
+  children: React.ReactNode;
+  href?: string;
+}) {
+  return (
+    <a className="text-link" href={href} target="_blank" rel="noreferrer">
+      {children}
+      <ArrowUpRight size={17} />
+    </a>
+  );
 }
 
 function ProjectExplorer() {
-  const [repos, setRepos] = useState<Repo[]>([])
-  const [loading, setLoading] = useState(true)
-  const [failed, setFailed] = useState(false)
+  const [repos, setRepos] = useState<Repo[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">(
+    "loading",
+  );
   useEffect(() => {
-    const controller = new AbortController()
-    fetch('https://api.github.com/orgs/KodeSociety/repos?sort=updated&per_page=6', { signal: controller.signal, headers: { Accept: 'application/vnd.github+json' } })
-      .then(async r => { if (!r.ok) throw new Error('GitHub request failed'); return r.json() })
-      .then((data: Repo[]) => setRepos(data)).catch(err => { if (err.name !== 'AbortError') setFailed(true) }).finally(() => setLoading(false))
-    return () => controller.abort()
-  }, [])
-  return <div className="repo-grid">{loading ? <div className="repo-empty">Connecting to the open source network…</div> : failed || !repos.length ? <div className="repo-empty"><Github size={22}/><p>{failed ? 'Projects are temporarily unavailable.' : 'No public projects are listed yet.'}</p><a href="https://github.com/KodeSociety" target="_blank" rel="noreferrer">Explore the organization <ArrowUpRight size={14}/></a></div> : repos.map(repo => <a className="repo-card" href={repo.html_url} target="_blank" rel="noreferrer" key={repo.name}><span className="repo-top"><Github size={17}/><ArrowUpRight size={15}/></span><h3>{repo.name}</h3><p>{repo.description || 'A community project built in the open.'}</p><div className="repo-meta"><span>{repo.language || 'Open source'}</span><span>★ {repo.stargazers_count}</span></div></a>)}</div>
+    const controller = new AbortController();
+    fetch(
+      "https://api.github.com/orgs/KodeSociety/repos?sort=updated&per_page=6",
+      {
+        signal: controller.signal,
+        headers: { Accept: "application/vnd.github+json" },
+      },
+    )
+      .then(async (r) => {
+        if (!r.ok) throw new Error("GitHub unavailable");
+        return r.json();
+      })
+      .then((data: Repo[]) => {
+        setRepos(data);
+        setStatus("ready");
+      })
+      .catch((error: Error) => {
+        if (error.name !== "AbortError") setStatus("error");
+      });
+    return () => controller.abort();
+  }, []);
+  if (status === "loading")
+    return <div className="repo-empty">Loading public work from GitHub…</div>;
+  if (status === "error" || repos.length === 0)
+    return (
+      <div className="repo-empty">
+        <Github size={24} />
+        <h3>
+          {status === "error"
+            ? "Projects are temporarily unavailable."
+            : "No public projects are listed yet."}
+        </h3>
+        <p>Our public work will appear here as it is shared.</p>
+        <a href={github} target="_blank" rel="noreferrer">
+          View the GitHub organization <ArrowUpRight size={16} />
+        </a>
+      </div>
+    );
+  return (
+    <div className="repo-grid">
+      {repos.map((repo, i) => (
+        <a
+          className="repo-card"
+          href={repo.html_url}
+          target="_blank"
+          rel="noreferrer"
+          key={repo.name}
+        >
+          <span className="repo-card-top">
+            PROJECT / {String(i + 1).padStart(2, "0")}
+            <ArrowUpRight size={18} />
+          </span>
+          <h3>{repo.name}</h3>
+          <p>{repo.description || "A project built in the open."}</p>
+          <span className="repo-card-bottom">
+            <span>{repo.language || "Open source"}</span>
+            <span>★ {repo.stargazers_count}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  );
 }
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [active, setActive] = useState(0)
-  const [scrollProgress, setScrollProgress] = useState(0)
-  useEffect(() => {
-    const onScroll = () => { const max = document.documentElement.scrollHeight - window.innerHeight; setScrollProgress(max > 0 ? window.scrollY / max : 0) }
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll()
-    const sections = document.querySelectorAll<HTMLElement>('[data-pillar]')
-    const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) setActive(Number(e.target.getAttribute('data-pillar'))) }), { threshold: .55 })
-    sections.forEach(section => observer.observe(section))
-    return () => { observer.disconnect(); window.removeEventListener('scroll', onScroll) }
-  }, [])
-  const close = () => setMenuOpen(false)
-  return <>
-    <header className="topbar"><a className="brand" href="#home" onClick={close}><span className="brand-mark"><Asterisk size={24} strokeWidth={2.5}/></span><span>code<span className="brand-light">society</span><small>BUILD IN THE OPEN</small></span></a><nav className={menuOpen ? 'nav nav-open' : 'nav'}>{nav.map(([label, id]) => <a key={id} href={`#${id}`} onClick={close}>{label}</a>)}<a className="nav-join" href="#community" onClick={close}>Join us <ArrowUpRight size={14}/></a></nav><button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button></header>
-
-    <main id="home">
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-glow" style={{ transform: `translateY(${scrollProgress * 45}%)` }} />
-        <div className="hero-copy"><div className="eyebrow"><span className="live-dot"/> A GLOBAL DEVELOPER COMMUNITY <span className="eyebrow-line"/></div><h1 id="hero-title">Make the<br/><em>future</em> together<span className="period">.</span></h1><p className="hero-desc">A home for people who build things, share what they learn, and believe the best technology is made together.</p><div className="hero-actions"><a href="#about" className="button-primary">Explore our world <ArrowRight size={16}/></a><a href="https://github.com/KodeSociety" target="_blank" rel="noreferrer" className="button-quiet"><Github size={16}/> Find us on GitHub</a></div><div className="hero-origin"><span className="origin-icon"><Globe2 size={16}/></span><span>Rooted in Rwanda<span className="origin-separator">/</span>Open to the world</span></div></div>
-        <div className="hero-art"><div className="art-label art-label-top"><span className="art-pip"/> SYSTEM / 001<br/><small>AN OPEN ECOSYSTEM</small></div><div className="scene-wrap"><Ecosystem active={active}/></div><div className="art-label art-label-bottom">COMMUNITY <span>↔</span> POSSIBILITY<br/><small>BUILT BY MANY. FOR EVERYONE.</small></div><div className="art-cross cross-one">+</div><div className="art-cross cross-two">+</div></div>
-        <a className="scroll-cue" href="#about"><span>SCROLL TO CONNECT</span><ArrowDown size={14}/></a><div className="hero-index"><span>01</span> / 05</div>
-      </section>
-
-      <section className="manifesto section-shell" id="about"><div className="section-kicker"><span>01 — THE IDEA</span><span>WHO WE ARE</span></div><div className="manifesto-content"><div><div className="mini-label">ONE COMMUNITY. MANY DIRECTIONS.</div><h2>Technology moves<br/>when <em>we do.</em></h2></div><div className="manifesto-copy"><p>CodeSociety is a global community of developers, designers, and curious minds. Founded in Rwanda, we make room for people to learn, create, and contribute—wherever they are in the journey.</p><p>We believe access to knowledge should be open, progress should be shared, and the next great idea can come from anywhere.</p><a href="#community" className="text-link">Get to know us <ArrowUpRight size={15}/></a></div></div><div className="marquee"><div className="marquee-track"><span>CURIOUS BY NATURE</span><Asterisk/><span>CONNECTED BY CODE</span><Asterisk/><span>BUILT IN THE OPEN</span><Asterisk/><span>CURIOUS BY NATURE</span><Asterisk/><span>CONNECTED BY CODE</span><Asterisk/></div></div></section>
-
-      <section className="pillars-section" id="pillars"><div className="section-shell"><div className="section-kicker"><span>02 — OUR PRACTICE</span><span>FIVE WAYS IN</span></div><div className="pillars-intro"><h2>Different paths.<br/><em>Shared momentum.</em></h2><p>Follow an interest, find your people, and keep going. Every pillar is a door into the same living ecosystem.</p></div><div className="pillar-layout"><div className="pillar-list">{pillars.map((p, i) => <article className={active === i ? 'pillar-row pillar-active' : 'pillar-row'} data-pillar={i} key={p.n}><span className="pillar-number">{p.n}</span><div className="pillar-body"><span className="pillar-tag">{p.tag}</span><h3>{p.title}</h3><p>{p.text}</p></div><p.icon className="pillar-icon" size={22} strokeWidth={1.4}/></article>)}</div><div className="pillar-visual"><div className="visual-stamp">C/S<br/><span>ECOSYSTEM</span></div><div className="visual-caption"><span className="live-dot"/> {pillars[active]?.tag} <span>—</span> CONNECTED</div><div className="visual-nodes"><span/><span/><span/><span/><span/></div></div></div></div></section>
-
-      <section className="projects-section section-shell" id="projects"><div className="section-kicker"><span>03 — MADE TOGETHER</span><span>OPEN SOURCE / LIVE FROM GITHUB</span></div><div className="split-heading"><div><div className="mini-label">THE WORK IS THE INVITATION</div><h2>Open doors.<br/><em>Open source.</em></h2></div><div className="split-aside"><p>Real projects from the CodeSociety organization. Find something that sparks your curiosity, then make it better with us.</p><a href="https://github.com/KodeSociety" target="_blank" rel="noreferrer" className="button-outline"><Github size={16}/> Visit GitHub <ArrowUpRight size={14}/></a></div></div><ProjectExplorer/></section>
-
-      <section className="learning-section" id="learning"><div className="section-shell"><div className="section-kicker"><span>04 — KEEP GROWING</span><span>LEARNING, SHARED</span></div><div className="learning-grid"><div className="learning-heading"><div className="mini-label">YOUR NEXT CHAPTER STARTS HERE</div><h2>Learn it.<br/><em>Build it.</em><br/>Pass it on.</h2><p>Knowledge grows when it moves. Explore the foundations, follow a roadmap, and learn alongside people on the same path.</p><a className="button-primary" href="#community">Find your learning circle <ArrowRight size={16}/></a></div><div className="learning-cards"><a href="https://roadmap.sh" target="_blank" rel="noreferrer" className="learning-card"><span className="card-icon"><Compass size={19}/></span><span className="card-index">PATH / 01</span><h3>Technical<br/>roadmaps</h3><p>Find a direction. Build a foundation that lasts.</p><span className="card-arrow"><ArrowUpRight size={17}/></span></a><a href="#blog" className="learning-card"><span className="card-icon"><BookOpen size={19}/></span><span className="card-index">NOTES / 02</span><h3>Community<br/>knowledge</h3><p>Practical insights, shared from the work.</p><span className="card-arrow"><ArrowUpRight size={17}/></span></a><a href="#events" className="learning-card"><span className="card-icon"><Radio size={19}/></span><span className="card-index">LIVE / 03</span><h3>Learn<br/>together</h3><p>Make space for questions and real connection.</p><span className="card-arrow"><ArrowUpRight size={17}/></span></a></div></div></div></section>
-
-      <section className="events-section section-shell" id="events"><div className="section-kicker"><span>05 — GATHER & GROW</span><span>EVENTS / TECHNICAL TALKS</span></div><div className="event-panel"><div className="event-orbit"><div className="orbit-ring ring-a"/><div className="orbit-ring ring-b"/><div className="orbit-center"><Radio size={28}/></div><span className="orbit-dot dot-a"/><span className="orbit-dot dot-b"/><span className="orbit-dot dot-c"/></div><div className="event-copy"><div className="mini-label">A SIGNAL TO THE COMMUNITY</div><h2>Good ideas<br/>deserve a <em>room.</em></h2><p>Technical talks, build sessions, and conversations with people who care about how technology gets made. Event details are shared with the community as they’re announced.</p><a href="https://github.com/KodeSociety" target="_blank" rel="noreferrer" className="button-primary">Follow event updates <ArrowRight size={16}/></a></div><div className="event-index">CS / LIVE<br/><span>RW · WORLD</span></div></div></section>
-
-      <section className="community-section" id="community"><div className="section-shell community-inner"><div className="community-graphic"><div className="community-ring"><span className="ring-word ring-word-a">LEARN / SHARE / BUILD / REPEAT /</span><span className="ring-word ring-word-b">LEARN / SHARE / BUILD / REPEAT /</span><div className="community-core"><Network size={34}/><span>YOU<br/>BELONG<br/>HERE</span></div></div><span className="graphic-note">EST. IN RWANDA<br/>CONNECTED EVERYWHERE</span></div><div className="community-copy"><div className="section-kicker"><span>06 — FIND YOUR PEOPLE</span><span>A SEAT AT THE TABLE</span></div><div className="mini-label">NO GATEKEEPING. JUST GROWING.</div><h2>There’s room<br/>for <em>you here.</em></h2><p>Whether you’re writing your first line of code or shipping your tenth product, community is a great place to keep moving. Ask questions, share a win, or just listen in.</p><div className="community-links"><a className="button-primary" href="https://github.com/KodeSociety" target="_blank" rel="noreferrer">Find community links <ArrowUpRight size={15}/></a><a className="text-link" href="https://github.com/KodeSociety" target="_blank" rel="noreferrer"><Github size={16}/> Follow on GitHub <ArrowUpRight size={14}/></a></div><div className="mentor-note"><span><Users size={17}/></span><div><b>Better, together.</b><small>Mentorship starts with a conversation. Meet the community and find your next step.</small></div></div></div></div></section>
-
-      <section className="journal-section section-shell" id="blog"><div className="section-kicker"><span>07 — FIELD NOTES</span><span>IDEAS IN PROGRESS</span></div><div className="journal-row"><div><div className="mini-label">A COMMUNITY THINKING OUT LOUD</div><h2>Ideas are better<br/>when <em>they travel.</em></h2></div><div className="journal-aside"><p>Stories, experiments, and lessons from the CodeSociety community. The journal is growing alongside the people who make it.</p><a href="https://github.com/KodeSociety" target="_blank" rel="noreferrer" className="text-link">Explore community writing <ArrowUpRight size={15}/></a></div></div><div className="journal-bottom"><span>NO SIGNAL WITHOUT SHARING.</span><Asterisk size={26}/><span>MORE SOON, FROM THE COMMUNITY.</span><span className="journal-counter">CS—JOURNAL / 001</span></div></section>
-
-      <section className="partners-section" id="partners"><div className="section-shell partners-inner"><div className="partners-copy"><div className="section-kicker"><span>08 — BUILD WITH US</span><span>PARTNERSHIPS</span></div><div className="mini-label">GOOD THINGS TAKE A NETWORK</div><h2>Make room<br/>for <em>what’s next.</em></h2><p>We welcome partners who want to invest in a more connected, capable, and creative technology community. Let’s make something meaningful together.</p><a href="#contact" className="button-primary">Start a conversation <ArrowRight size={16}/></a></div><div className="partner-graphic"><div className="partner-plate plate-one">IDEAS</div><div className="partner-plate plate-two">PEOPLE</div><div className="partner-plate plate-three">POSSIBILITY</div><div className="partner-center"><Asterisk size={38}/></div><span className="partner-foot">ALIGNMENT → SHARED IMPACT</span></div></div></section>
-
-      <section className="contact-section section-shell" id="contact"><div className="section-kicker"><span>09 — SAY HELLO</span><span>WE’RE LISTENING</span></div><div className="contact-content"><div><div className="mini-label">EVERYTHING STARTS SOMEWHERE</div><h2>Let’s make<br/>a <em>connection.</em></h2></div><div className="contact-aside"><p>Questions, ideas, partnership notes, or just want to say hi? Visit the CodeSociety organization page to connect.</p><a className="contact-email" href="https://github.com/KodeSociety">github.com/KodeSociety <ArrowUpRight size={20}/></a><div className="contact-links"><a href="https://github.com/KodeSociety" target="_blank" rel="noreferrer"><Github size={16}/> GitHub <MoveUpRight size={13}/></a><a href="https://github.com/KodeSociety" target="_blank" rel="noreferrer"><Users size={16}/> CodeSociety <MoveUpRight size={13}/></a><a href="https://codesociety.space" target="_blank" rel="noreferrer"><Globe2 size={16}/> codesociety.space <MoveUpRight size={13}/></a></div></div></div></section>
-    </main>
-    <footer className="footer"><div className="footer-top"><a className="brand" href="#home"><span className="brand-mark"><Asterisk size={24} strokeWidth={2.5}/></span><span>code<span className="brand-light">society</span><small>BUILD IN THE OPEN</small></span></a><span className="footer-note">A community without borders.<br/>A future built together.</span><a className="back-top" href="#home">BACK TO THE TOP <ArrowUpRight size={14}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} CODESOCIETY</span><span>ROOTED IN RWANDA · OPEN TO THE WORLD</span><span>DESIGNED FOR THE CURIOUS <Asterisk size={14}/></span></div></footer>
-  </>
+  const [menuOpen, setMenuOpen] = useState(false);
+  const close = () => setMenuOpen(false);
+  return (
+    <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <header className="site-header">
+        <div className="header-inner">
+          <a
+            className="brand"
+            href="#home"
+            onClick={close}
+            aria-label="CodeSociety home"
+          >
+            <Mark />
+            <span>
+              CodeSociety<span className="brand-period">.</span>
+            </span>
+          </a>
+          <nav
+            className={`nav ${menuOpen ? "nav-open" : ""}`}
+            id="primary-navigation"
+            aria-label="Primary navigation"
+          >
+            {nav.map(([label, id]) => (
+              <a href={`#${id}`} key={id} onClick={close}>
+                {label}
+              </a>
+            ))}
+            <a className="nav-join" href="#community" onClick={close}>
+              Join us <ArrowUpRight size={15} />
+            </a>
+          </nav>
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+      </header>
+      <main id="main-content">
+        <section className="hero" id="home" aria-labelledby="hero-title">
+          <div className="hero-topline">
+            <span>INDEPENDENT MINDS. SHARED DIRECTION.</span>
+            <span>FOUNDED IN RWANDA · OPEN TO THE WORLD</span>
+          </div>
+          <div className="hero-grid">
+            <div className="hero-main">
+              <p className="eyebrow">
+                <span className="eyebrow-dot" /> A GLOBAL DEVELOPER COMMUNITY
+              </p>
+              <h1 id="hero-title">
+                Good things
+                <br />
+                get built <em>together.</em>
+              </h1>
+              <div className="hero-bottom">
+                <p>
+                  CodeSociety brings engineers and curious builders together to
+                  learn, make useful things, and grow in the open.
+                </p>
+                <div className="hero-actions">
+                  <a className="button button-ink" href="#about">
+                    Discover CodeSociety <ArrowUpRight size={17} />
+                  </a>
+                  <a
+                    className="inline-link"
+                    href={github}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Github size={17} /> Explore our GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div className="hero-aside" aria-hidden="true">
+              <div className="hero-aside-top">
+                <span>CS / 001</span>
+                <Mark light />
+              </div>
+              <div className="hero-symbol">
+                C<span>/</span>S
+              </div>
+              <div className="hero-aside-bottom">
+                <span>LEARN</span>
+                <span>BUILD</span>
+                <span>SHARE</span>
+              </div>
+            </div>
+          </div>
+          <a className="hero-scroll" href="#about">
+            SCROLL TO EXPLORE <ArrowDownRight size={16} />
+          </a>
+        </section>
+        <section className="section about-section" id="about">
+          <div className="container">
+            <Label number="01 / ABOUT">A PLACE TO BUILD WITH OTHERS</Label>
+            <div className="split-intro">
+              <h2>
+                Progress is
+                <br />
+                <span>a collective act.</span>
+              </h2>
+              <div>
+                <p className="lead">
+                  CodeSociety is a community for people who want to get better
+                  at their craft and make technology that matters.
+                </p>
+                <p>
+                  Founded in Rwanda and shaped by people around the world, we
+                  create space for practical learning, open collaboration, and
+                  honest exchange. You can arrive with a question, an idea, or a
+                  project. There is always a way to contribute.
+                </p>
+                <a className="text-link" href="#community">
+                  Meet the community <ArrowUpRight size={17} />
+                </a>
+              </div>
+            </div>
+            <div className="list-heading">
+              <span>WHAT WE WORK ON</span>
+              <span>FIVE CONNECTED PRACTICES</span>
+            </div>
+            <div className="discipline-list">
+              {pillars.map(([number, title, description]) => (
+                <div className="discipline" key={number}>
+                  <span>{number}</span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <ArrowUpRight size={19} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="section projects-section" id="projects">
+          <div className="container">
+            <Label number="02 / OPEN SOURCE">REAL WORK, OUT IN THE OPEN</Label>
+            <div className="split-intro">
+              <h2>
+                Built in public.
+                <br />
+                <span>Better together.</span>
+              </h2>
+              <div>
+                <p>
+                  Discover public projects from the CodeSociety GitHub
+                  organization. Read the code, follow the ideas, and find your
+                  place to contribute.
+                </p>
+                <External>Visit our GitHub</External>
+              </div>
+            </div>
+            <ProjectExplorer />
+          </div>
+        </section>
+        <section className="section learning-section" id="learning">
+          <div className="container">
+            <Label number="03 / LEARNING">FOLLOW YOUR CURIOSITY</Label>
+            <div className="learning-layout">
+              <div>
+                <h2>
+                  Keep learning.
+                  <br />
+                  <span>Keep making.</span>
+                </h2>
+                <p>
+                  No one grows alone. Explore a direction, put the ideas into
+                  practice, and share what you discover with the next person.
+                </p>
+              </div>
+              <div className="resource-list">
+                <a href="https://roadmap.sh" target="_blank" rel="noreferrer">
+                  <BookOpen size={23} />
+                  <span>
+                    <small>RESOURCE / 01</small>
+                    <strong>Technical roadmaps</strong>
+                    <span>Find a path through the fundamentals.</span>
+                  </span>
+                  <ArrowUpRight size={18} />
+                </a>
+                <a href="#blog">
+                  <Asterisk size={23} />
+                  <span>
+                    <small>RESOURCE / 02</small>
+                    <strong>Community notes</strong>
+                    <span>Ideas and lessons from the work.</span>
+                  </span>
+                  <ArrowUpRight size={18} />
+                </a>
+                <a href="#events">
+                  <Mic2 size={23} />
+                  <span>
+                    <small>RESOURCE / 03</small>
+                    <strong>Talks and sessions</strong>
+                    <span>Learn in conversation with others.</span>
+                  </span>
+                  <ArrowUpRight size={18} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="section events-section" id="events">
+          <div className="container">
+            <Label number="04 / EVENTS">THE CONVERSATION CONTINUES</Label>
+            <div className="events-layout">
+              <div className="events-icon">
+                <CalendarDays size={42} strokeWidth={1.3} />
+              </div>
+              <div>
+                <h2>
+                  Come for the ideas.
+                  <br />
+                  <span>Stay for the people.</span>
+                </h2>
+                <p>
+                  Our community makes room for technical talks, shared learning,
+                  and project conversations. New events will be listed here when
+                  dates are confirmed.
+                </p>
+                <External>Follow announcements</External>
+              </div>
+              <span className="events-index">CS / LIVE</span>
+            </div>
+          </div>
+        </section>
+        <section className="section community-section" id="community">
+          <div className="container">
+            <Label number="05 / COMMUNITY">PEOPLE ARE THE POINT</Label>
+            <div className="split-intro">
+              <h2>
+                Find your people.
+                <br />
+                <span>Find your momentum.</span>
+              </h2>
+              <div>
+                <p>
+                  Ask for help, share what you know, and work alongside people
+                  who take the craft seriously. Our Discord has spaces for
+                  learning, collaboration, mentorship, and the everyday
+                  conversations between them.
+                </p>
+                <a
+                  className="button button-blue"
+                  href={github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Find community links <ArrowUpRight size={17} />
+                </a>
+              </div>
+            </div>
+            <div className="list-heading">
+              <span>THE PEOPLE BEHIND CODESOCIETY</span>
+              <span>FOUNDER / CO-FOUNDERS</span>
+            </div>
+            <div className="founder-grid">
+              {founders.map((f) => (
+                <article className="founder-card" key={f.name}>
+                  <div className="founder-photo">
+                    <img
+                      src={photo(f.image)}
+                      alt={`${f.name === "Edouard" ? "Illustration" : "Portrait"} supplied for ${f.name}`}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="founder-meta">
+                    <span>{f.role}</span>
+                    <span>{f.location}</span>
+                  </div>
+                  <h3>{f.name}</h3>
+                  <p className="founder-focus">{f.focus}</p>
+                  <p className="founder-bio">{f.bio}</p>
+                </article>
+              ))}
+            </div>
+            <div className="member-note">
+              <img
+                src={photo("Joshua.jpg")}
+                alt="Portrait supplied for Joshua"
+                loading="lazy"
+              />
+              <div>
+                <span>FOUNDING COMMUNITY MEMBER</span>
+                <h3>Joshua</h3>
+                <p>
+                  A computer science student focused on Python, AI, and
+                  retrieval-augmented generation systems. Interested in building
+                  real projects with the community.
+                </p>
+              </div>
+            </div>
+            <div className="discord-panel">
+              <div className="discord-intro">
+                <span>INSIDE THE COMMUNITY</span>
+                <h3>
+                  There is a place
+                  <br />
+                  for every question.
+                </h3>
+                <p>
+                  A snapshot of the channels that keep CodeSociety connected.
+                </p>
+              </div>
+              <div className="channel-groups">
+                <div>
+                  <span className="channel-label">EVENTS</span>
+                  <span className="channel-item">
+                    <CalendarDays size={16} /> Events
+                  </span>
+                </div>
+                <div>
+                  <span className="channel-label">TEXT CHANNELS</span>
+                  <div className="channel-list">
+                    {channels.map((c) => (
+                      <span className="channel-item" key={c}>
+                        <span>#</span> {c}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <span className="channel-label">VOICE CHANNELS</span>
+                  <span className="channel-item">
+                    <Mic2 size={16} /> General
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="section journal-section" id="blog">
+          <div className="container">
+            <Label number="06 / JOURNAL">IDEAS, SHARED OPENLY</Label>
+            <div className="split-intro">
+              <h2>
+                What we learn
+                <br />
+                <span>is worth sharing.</span>
+              </h2>
+              <div>
+                <p>
+                  Notes from the work, experiments in progress, and useful ideas
+                  from the community. The journal will grow with its
+                  contributors.
+                </p>
+                <External>Explore community work</External>
+              </div>
+            </div>
+            <div className="journal-foot">
+              <span>CURIOUS BY NATURE</span>
+              <span>CONNECTED BY CODE</span>
+              <span>BUILT IN THE OPEN</span>
+            </div>
+          </div>
+        </section>
+        <section className="section partners-section" id="partners">
+          <div className="container">
+            <Label number="07 / PARTNERSHIPS">WORK WITH CODESOCIETY</Label>
+            <div className="split-intro">
+              <h2>
+                Let's build
+                <br />
+                <span>something useful.</span>
+              </h2>
+              <div>
+                <p>
+                  We welcome organizations that care about technical learning,
+                  open collaboration, and a stronger global engineering
+                  community. If our work aligns, we would like to hear from you.
+                </p>
+                <a className="button button-ink" href="#contact">
+                  Start a conversation <ArrowUpRight size={17} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="section contact-section" id="contact">
+          <div className="container">
+            <Label number="08 / CONTACT">START HERE</Label>
+            <div className="split-intro">
+              <h2>
+                Have an idea?
+                <br />
+                <span>Let's talk.</span>
+              </h2>
+              <div>
+                <p>
+                  Questions, collaborations, and partnership ideas are welcome.
+                  Until an official contact address is published, connect
+                  through the CodeSociety GitHub organization.
+                </p>
+                <a
+                  className="contact-link"
+                  href={github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  github.com/KodeSociety <ArrowUpRight size={25} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="site-footer">
+        <div className="container">
+          <div className="footer-main">
+            <div>
+              <a className="brand footer-brand" href="#home">
+                <Mark light />
+                <span>
+                  CodeSociety<span className="brand-period">.</span>
+                </span>
+              </a>
+              <p>Founded in Rwanda. Building everywhere.</p>
+            </div>
+            <div className="footer-links">
+              <a href="#about">About</a>
+              <a href="#projects">Open source</a>
+              <a href="#community">Community</a>
+              <a href="#contact">Contact</a>
+            </div>
+            <a className="footer-return" href="#home">
+              BACK TO TOP <ArrowRight size={16} />
+            </a>
+          </div>
+          <div className="footer-bottom">
+            <span>© {new Date().getFullYear()} CODESOCIETY</span>
+            <span>LEARN TOGETHER · BUILD IN THE OPEN</span>
+            <span>RWANDA → EVERYWHERE</span>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
 }
-
-export default App
+export default App;
