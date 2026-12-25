@@ -814,11 +814,11 @@ function App() {
                 WhatsApp <small>+250 791 980 789</small>
               </a>
               <a
-                href="https://www.linkedin.com/company/kodesociety/"
+                href="https://www.linkedin.com/company/145650396/"
                 target="_blank"
                 rel="noreferrer"
               >
-                LinkedIn <small>KodeSociety · unverified</small>
+                LinkedIn <small>CodeSociety</small>
               </a>
               <a
                 href="https://x.com/KodeSociety"
