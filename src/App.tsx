@@ -299,7 +299,7 @@ function App() {
           }
         }
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.15 },
+      { rootMargin: "0px 0px -32px 0px", threshold: 0.08 },
     );
 
     main.current?.querySelectorAll("[data-reveal]").forEach((element) => {
@@ -356,6 +356,7 @@ function App() {
       </header>
       <main id="main-content" ref={main} tabIndex={-1}>
         <section className="hero" id="home" aria-labelledby="hero-title">
+          <p className="hero-eyebrow">ROOTED IN RWANDA. CONNECTED BY CODE.</p>
           <h1 id="hero-title">
             <span className="hero-line">
               <span>Good things</span>
@@ -380,13 +381,14 @@ function App() {
           </figure>
           <div className="hero-bottom">
             <p>
-              Founded in Rwanda, CodeSociety brings engineers and curious
-              builders together to learn, make useful things, and grow in the
-              open.
+              Your next step is easier with people beside you. CodeSociety
+              brings developers and curious builders together to sharpen their
+              skills, turn ideas into working software, and share what they
+              learn.
             </p>
             <div className="hero-actions">
-              <MagneticLink className="button button-ink" href="#about">
-                Discover CodeSociety <ArrowUpRight size={17} />
+              <MagneticLink className="button button-ink" href="#community">
+                Find your place <ArrowUpRight size={17} />
               </MagneticLink>
               <a
                 className="inline-link"
@@ -482,9 +484,15 @@ function App() {
               </h2>
               <div>
                 <p>
-                  Discover public projects from the CodeSociety GitHub
-                  organization. Read the code, follow the ideas, and find your
-                  place to contribute.
+                  Move from following tutorials to understanding how software
+                  comes together. Explore our public repositories, read the
+                  decisions behind the code, and find a problem you can help
+                  solve.
+                </p>
+                <p>
+                  Start small: improve a README, reproduce a bug, or suggest a
+                  clearer approach. Thoughtful contributions matter at every
+                  level.
                 </p>
                 <External>Visit our GitHub</External>
               </div>
@@ -503,8 +511,14 @@ function App() {
                   <span>Keep making.</span>
                 </h2>
                 <p>
-                  No one grows alone. Explore a direction, put the ideas into
-                  practice, and share what you discover with the next person.
+                  Turn curiosity into a practice. Choose a skill, work through
+                  the fundamentals, and try it in a small project. Bring your
+                  questions back to the community when you get stuck.
+                </p>
+                <p>
+                  You do not need to know everything to begin. A clear next
+                  step, useful feedback, and people to learn with can take you
+                  further.
                 </p>
               </div>
               <div className="resource-list">
@@ -513,7 +527,9 @@ function App() {
                   <span>
                     <small>RESOURCE / 01</small>
                     <strong>Technical roadmaps</strong>
-                    <span>Find a path through the fundamentals.</span>
+                    <span>
+                      Choose a direction and map the skills to practise next.
+                    </span>
                   </span>
                   <ArrowUpRight size={18} />
                 </a>
@@ -522,7 +538,10 @@ function App() {
                   <span>
                     <small>RESOURCE / 02</small>
                     <strong>Community notes</strong>
-                    <span>Ideas and lessons from the work.</span>
+                    <span>
+                      Follow the experiments, decisions, and lessons behind the
+                      code.
+                    </span>
                   </span>
                   <ArrowUpRight size={18} />
                 </a>
@@ -531,7 +550,10 @@ function App() {
                   <span>
                     <small>RESOURCE / 03</small>
                     <strong>Talks and sessions</strong>
-                    <span>Learn in conversation with others.</span>
+                    <span>
+                      Bring a question, explore an idea, and learn through
+                      conversation.
+                    </span>
                   </span>
                   <ArrowUpRight size={18} />
                 </a>
@@ -553,9 +575,14 @@ function App() {
                   <span>Stay for the people.</span>
                 </h2>
                 <p>
+                  Make time for the conversations that move your work forward.
                   Our community makes room for technical talks, shared learning,
-                  and project conversations. New events will be listed here when
-                  dates are confirmed.
+                  and project discussions. Bring something you are exploring, a
+                  challenge you are facing, or simply your curiosity.
+                </p>
+                <p>
+                  New sessions will appear here once dates are confirmed. Have a
+                  topic to share? Get in touch to start a conversation.
                 </p>
                 <External>Follow announcements</External>
               </div>
@@ -570,7 +597,7 @@ function App() {
               <h2>
                 Find your people.
                 <br />
-                <span>Find your momentum.</span>
+                <span>Build momentum.</span>
               </h2>
               <div>
                 <p>
@@ -585,7 +612,7 @@ function App() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Find community links <ArrowUpRight size={17} />
+                  Explore community links <ArrowUpRight size={17} />
                 </MagneticLink>
               </div>
             </div>
@@ -639,39 +666,43 @@ function App() {
                 </article>
               ))}
             </div>
-            <div className="coach-placeholder" data-reveal>
+            <div className="mentorship-panel" data-reveal>
               <div>
-                <span className="channel-label">ACTIVE COACHES</span>
+                <span className="channel-label">MENTORSHIP & FEEDBACK</span>
                 <h3>Learn with people who build.</h3>
                 <p>
-                  Sample profiles for layout preview. Coach names and
-                  specialties are dummy data. Replace them with confirmed
-                  details before launch.
+                  A useful conversation starts with a specific question. Share
+                  what you are working on, what you have tried, and where you
+                  need a second perspective.
                 </p>
+                <a className="text-link" href="#contact">
+                  Ask about mentorship <ArrowUpRight size={17} />
+                </a>
               </div>
-              <div className="coach-slots">
+              <div className="mentorship-topics">
                 {[
                   {
-                    name: "Amina Niyonsenga",
-                    focus: "Backend engineering · Python",
+                    name: "Bring your code",
+                    focus:
+                      "Explain a tricky bug or a design decision. Give others enough context to offer useful feedback.",
                   },
-                  { name: "Samuel Okafor", focus: "Applied AI · RAG systems" },
                   {
-                    name: "Leila Mensah",
-                    focus: "Systems · Cloud infrastructure",
+                    name: "Share your direction",
+                    focus:
+                      "Talk through what you want to learn and turn a broad goal into a manageable next step.",
                   },
-                ].map((coach) => (
-                  <article key={coach.name}>
-                    <div
-                      className="coach-photo-placeholder"
-                      aria-label={`Photo placeholder for ${coach.name}`}
-                    >
-                      PHOTO TO ADD
+                  {
+                    name: "Pass it forward",
+                    focus:
+                      "Document what helped you. Your explanation might be exactly what the next person needs.",
+                  },
+                ].map((topic, index) => (
+                  <article key={topic.name}>
+                    <span>0{index + 1}</span>
+                    <div>
+                      <h4>{topic.name}</h4>
+                      <p>{topic.focus}</p>
                     </div>
-                    <span>SAMPLE PROFILE</span>
-                    <strong>{coach.name}</strong>
-                    <small>{coach.focus}</small>
-                    <small>Available on Discord · placeholder</small>
                   </article>
                 ))}
               </div>
@@ -685,7 +716,9 @@ function App() {
                   for every question.
                 </h3>
                 <p>
-                  A snapshot of the channels that keep CodeSociety connected.
+                  Find a conversation that meets you where you are. Introduce
+                  yourself, ask for a second pair of eyes, or share something
+                  you are proud to have built.
                 </p>
               </div>
               <div className="channel-groups">
@@ -726,9 +759,15 @@ function App() {
               </h2>
               <div>
                 <p>
-                  Notes from the work, experiments in progress, and useful ideas
-                  from the community. The journal will grow with its
-                  contributors.
+                  The most useful lessons often happen between the first attempt
+                  and the working version. This is a space for those stories:
+                  technical decisions, experiments, and things we would do
+                  differently next time.
+                </p>
+                <p>
+                  Our first articles are still ahead. Have a lesson worth
+                  sharing? Bring your idea to the community and help shape the
+                  journal.
                 </p>
                 <External>Explore community work</External>
               </div>
@@ -751,9 +790,14 @@ function App() {
               </h2>
               <div>
                 <p>
-                  We welcome organizations that care about technical learning,
-                  open collaboration, and a stronger global engineering
-                  community. If our work aligns, we would like to hear from you.
+                  Help create more opportunities for people to learn and build.
+                  We welcome organizations interested in practical technical
+                  education, open source, and a stronger engineering community.
+                </p>
+                <p>
+                  Host a session, share expertise, support a community project,
+                  or propose a collaboration. Tell us what you have in mind and
+                  who it could help.
                 </p>
                 <MagneticLink className="button button-ink" href="#contact">
                   Start a conversation <ArrowUpRight size={17} />
@@ -773,9 +817,9 @@ function App() {
               </h2>
               <div>
                 <p>
-                  Questions, collaborations, and partnership ideas are welcome.
-                  Message CodeSociety on WhatsApp at +250 791 980 789 to get in
-                  touch.
+                  Whether you want to join, contribute, share a session, or
+                  explore a partnership, start with a hello. Tell us a little
+                  about yourself and what you would like to make happen.
                 </p>
                 <a
                   className="contact-link"
@@ -785,6 +829,7 @@ function App() {
                 >
                   Chat on WhatsApp <ArrowUpRight size={25} />
                 </a>
+                <p className="contact-detail">+250 791 980 789 · CodeSociety</p>
               </div>
             </div>
           </div>
