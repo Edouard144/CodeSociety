@@ -9,7 +9,7 @@ The current site is a single-page experience with nine sections. These items sti
 - Publish confirmed event dates and articles; the current sections explicitly indicate pending content.
 - If a website inquiry form is needed in addition to WhatsApp, connect a real submission service before enabling it.
 - Confirm image provenance, captions, and permission to publish the supplied photos.
-- Configure the custom domain and HTTPS. Canonical and social-sharing metadata use https://codesociety.space; preview deployments use the configured Vite base path.
+- Connect codesociety.space and www.codesociety.space in Vercel and configure Namecheap DNS using the deployment guide in README.md. Verify HTTPS and the www redirect. Canonical and social-sharing metadata use https://codesociety.space; preview deployments use root-relative asset paths.
 - Review desktop, tablet, phone, keyboard navigation, and reduced-motion behavior in a browser before release.
 
 Run `npm run lint`, `npm run format:check`, `npm test`, and `npm run build` before publishing changes.

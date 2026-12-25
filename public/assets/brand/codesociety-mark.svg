@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 27 27" role="img" aria-labelledby="title">
+  <title id="title">CodeSociety logo mark</title>
+  <circle cx="13.5" cy="13.5" r="12.75" fill="none" stroke="#1b2420" stroke-width="1.5" />
+  <svg x="3.5" y="3.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1b2420" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Asterisk geometry from Lucide (ISC license), matching the site's Mark component. -->
+    <path d="M12 6v12" />
+    <path d="M17.196 9 6.804 15" />
+    <path d="m6.804 9 10.392 6" />
+  </svg>
+</svg>
