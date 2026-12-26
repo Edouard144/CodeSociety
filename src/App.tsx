@@ -13,17 +13,15 @@ import {
 } from "lucide-react";
 
 const github = "https://github.com/KodeSociety";
+const discord = "https://discord.gg/AhUb9sYtF";
+const guidelines = "https://github.com/KodeSociety/.github";
 const whatsapp = "https://wa.me/250791980789";
-const photo = (name: string) =>
-  `${import.meta.env.BASE_URL}assets/founder/${name}`;
 const nav = [
   ["About", "about"],
   ["Projects", "projects"],
   ["Learning", "learning"],
   ["Events", "events"],
   ["Community", "community"],
-  ["Journal", "blog"],
-  ["Partners", "partners"],
   ["Contact", "contact"],
 ] as const;
 const pillars = [
@@ -55,12 +53,11 @@ const pillars = [
 ] as const;
 const founders = [
   {
-    name: "Edouard",
+    name: "TUYUBAHE Edouard",
     role: "Founder",
     location: "Kigali, Rwanda",
     focus: "Backend engineering, AI, developer tools",
     bio: "Started CodeSociety to bring developers together around learning and real projects.",
-    image: "Edouard.jpg",
   },
   {
     name: "Adriaan Mol",
@@ -68,7 +65,6 @@ const founders = [
     location: "Amsterdam, Netherlands",
     focus: "Embedded systems and connected hardware",
     bio: "Works across firmware, hardware-software integration, and reliable connected systems.",
-    image: "Adriaan.jpg",
   },
   {
     name: "Lukas Hartmann",
@@ -76,7 +72,6 @@ const founders = [
     location: "Dortmund, Germany",
     focus: "Software engineering",
     bio: "Helping build a global community for developers from Dortmund, Germany.",
-    image: "ozlem.jpg",
   },
   {
     name: "Nayani Srishti",
@@ -84,7 +79,6 @@ const founders = [
     location: "Chennai, India",
     focus: "Security, systems, and resilient infrastructure",
     bio: "Helps build a disciplined engineering community through projects and mentorship.",
-    image: "Nayani.jpg",
   },
 ];
 const channels = [
@@ -174,6 +168,7 @@ function ProjectExplorer() {
           data.filter(
             (repo) =>
               typeof repo.name === "string" &&
+              repo.name !== ".github" &&
               typeof repo.html_url === "string" &&
               repo.html_url.startsWith("https://github.com/KodeSociety/") &&
               (repo.description === null ||
@@ -197,7 +192,13 @@ function ProjectExplorer() {
   if (status === "loading")
     return (
       <div className="repo-empty" role="status">
-        Loading public work from GitHub…
+        <p>
+          Browse our public repositories on GitHub. Live project listings load
+          when available.
+        </p>
+        <a href={github} target="_blank" rel="noreferrer">
+          Browse public work <ArrowUpRight size={16} />
+        </a>
       </div>
     );
   if (status === "error" || repos.length === 0)
@@ -249,7 +250,7 @@ function ProjectExplorer() {
           <p>{repo.description || "A project built in the open."}</p>
           <span className="repo-card-bottom">
             <span>{repo.language || "Open source"}</span>
-            <span>★ {repo.stargazers_count}</span>
+            <span>Explore contributions</span>
           </span>
         </a>
       ))}
@@ -258,6 +259,7 @@ function ProjectExplorer() {
 }
 
 function App() {
+  const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const main = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -283,30 +285,29 @@ function App() {
   }, [menuOpen]);
 
   useEffect(() => {
-    if (
-      typeof IntersectionObserver === "undefined" ||
-      !window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches
-    ) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("reveal-in");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -32px 0px", threshold: 0.08 },
+    const sections = Array.from(
+      main.current?.querySelectorAll<HTMLElement>("section[id]") ?? [],
     );
-
-    main.current?.querySelectorAll("[data-reveal]").forEach((element) => {
-      observer.observe(element);
-    });
-
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = "home";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= 150) current = section.id;
+      }
+      setActiveSection(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
@@ -333,12 +334,23 @@ function App() {
             aria-label="Primary navigation"
           >
             {nav.map(([label, id]) => (
-              <a href={`#${id}`} key={id} onClick={close}>
+              <a
+                href={`#${id}`}
+                key={id}
+                onClick={close}
+                aria-current={activeSection === id ? "location" : undefined}
+              >
                 {label}
               </a>
             ))}
-            <a className="nav-join" href="#community" onClick={close}>
-              Join us <ArrowUpRight size={15} />
+            <a
+              className="nav-join"
+              href={discord}
+              target="_blank"
+              rel="noreferrer"
+              onClick={close}
+            >
+              Join our Discord <ArrowUpRight size={15} />
             </a>
           </nav>
           <button
@@ -357,54 +369,62 @@ function App() {
       <main id="main-content" ref={main} tabIndex={-1}>
         <section className="hero" id="home" aria-labelledby="hero-title">
           <p className="hero-eyebrow">ROOTED IN RWANDA. CONNECTED BY CODE.</p>
-          <h1 id="hero-title">
-            <span className="hero-line">
-              <span>Good things</span>
-            </span>{" "}
-            <span className="hero-line">
-              <span>
-                get built <em>together.</em>
+          <div className="hero-copy">
+            <h1 id="hero-title">
+              <span className="hero-line">
+                <span>Good things</span>
+              </span>{" "}
+              <span className="hero-line">
+                <span>
+                  get built <em>together.</em>
+                </span>
               </span>
-            </span>
-          </h1>
+            </h1>
+            <div className="hero-bottom">
+              <p>
+                A developer community founded in Rwanda for practical learning,
+                open-source collaboration, and mentorship. Beginners and
+                builders from around the world are welcome.
+              </p>
+              <div className="hero-actions">
+                <MagneticLink
+                  className="button button-ink"
+                  href={discord}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Join our Discord <ArrowUpRight size={17} />
+                </MagneticLink>
+                <a
+                  className="inline-link"
+                  href={github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Github size={17} /> Explore our GitHub
+                </a>
+              </div>
+            </div>
+          </div>
           <figure className="hero-scene">
             <div className="hero-image-frame">
               <img
-                src={`${import.meta.env.BASE_URL}assets/hero/codesociety-session.jpeg`}
-                alt="CodeSociety developers collaborating during a Kigali build night"
+                src={`${import.meta.env.BASE_URL}assets/hero/codesociety-session-960.webp`}
+                srcSet={`${import.meta.env.BASE_URL}assets/hero/codesociety-session-640.webp 640w, ${import.meta.env.BASE_URL}assets/hero/codesociety-session-960.webp 960w, ${import.meta.env.BASE_URL}assets/hero/codesociety-session-1344.webp 1344w`}
+                sizes="(max-width: 760px) calc(100vw - 88px), (max-width: 1000px) 45vw, 520px"
+                alt="Developers collaborating around a table"
                 width={1344}
                 height={756}
                 fetchPriority="high"
               />
             </div>
-            <figcaption>KIGALI / BUILD NIGHT</figcaption>
+            <figcaption>LEARNING & COLLABORATION</figcaption>
           </figure>
-          <div className="hero-bottom">
-            <p>
-              Your next step is easier with people beside you. CodeSociety
-              brings developers and curious builders together to sharpen their
-              skills, turn ideas into working software, and share what they
-              learn.
-            </p>
-            <div className="hero-actions">
-              <MagneticLink className="button button-ink" href="#community">
-                Find your place <ArrowUpRight size={17} />
-              </MagneticLink>
-              <a
-                className="inline-link"
-                href={github}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Github size={17} /> Explore our GitHub
-              </a>
-            </div>
-          </div>
         </section>
         <section className="section about-section" id="about">
           <div className="container">
             <Label number="01 / ABOUT">A PLACE TO BUILD WITH OTHERS</Label>
-            <div className="split-intro" data-reveal>
+            <div className="split-intro">
               <h2>
                 Progress is
                 <br />
@@ -422,14 +442,13 @@ function App() {
                   project. There is always a way to contribute.
                 </p>
                 <a className="text-link" href="#community">
-                  Meet the community <ArrowUpRight size={17} />
+                  Meet the community <ArrowRight size={17} />
                 </a>
               </div>
             </div>
             <div
               className="about-principles"
               aria-label="What guides CodeSociety"
-              data-reveal
             >
               <article>
                 <span>01 / OUR ROOTS</span>
@@ -476,11 +495,11 @@ function App() {
         <section className="section projects-section" id="projects">
           <div className="container">
             <Label number="02 / OPEN SOURCE">REAL WORK, OUT IN THE OPEN</Label>
-            <div className="split-intro" data-reveal>
+            <div className="split-intro">
               <h2>
-                Built in public.
+                Start small.
                 <br />
-                <span>Better together.</span>
+                <span>Contribute in the open.</span>
               </h2>
               <div>
                 <p>
@@ -497,13 +516,30 @@ function App() {
                 <External>Visit our GitHub</External>
               </div>
             </div>
+            <a
+              className="contribution-guide"
+              href={guidelines}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Github size={24} />
+              <span>
+                <strong>Community guidelines & first contributions</strong>
+                <span>
+                  Start with our .github repository for community guidance. Read
+                  the README, then suggest a documentation improvement or
+                  discuss an idea before coding.
+                </span>
+              </span>
+              <ArrowUpRight size={20} />
+            </a>
             <ProjectExplorer />
           </div>
         </section>
         <section className="section learning-section" id="learning">
           <div className="container">
             <Label number="03 / LEARNING">FOLLOW YOUR CURIOSITY</Label>
-            <div className="learning-layout" data-reveal>
+            <div className="learning-layout">
               <div>
                 <h2>
                   Keep learning.
@@ -533,26 +569,24 @@ function App() {
                   </span>
                   <ArrowUpRight size={18} />
                 </a>
-                <a href="#blog">
+                <a href={guidelines} target="_blank" rel="noreferrer">
                   <Asterisk size={23} />
                   <span>
                     <small>RESOURCE / 02</small>
-                    <strong>Community notes</strong>
+                    <strong>Contribution guidance</strong>
                     <span>
-                      Follow the experiments, decisions, and lessons behind the
-                      code.
+                      Read the community repository and find a small first step.
                     </span>
                   </span>
                   <ArrowUpRight size={18} />
                 </a>
-                <a href="#events">
+                <a href={discord} target="_blank" rel="noreferrer">
                   <Mic2 size={23} />
                   <span>
                     <small>RESOURCE / 03</small>
-                    <strong>Talks and sessions</strong>
+                    <strong>Ask a learning question</strong>
                     <span>
-                      Bring a question, explore an idea, and learn through
-                      conversation.
+                      Share what you have tried in Discord and ask for feedback.
                     </span>
                   </span>
                   <ArrowUpRight size={18} />
@@ -564,27 +598,19 @@ function App() {
         <section className="section events-section" id="events">
           <div className="container">
             <Label number="04 / EVENTS">THE CONVERSATION CONTINUES</Label>
-            <div className="events-layout" data-reveal>
+            <div className="events-layout">
               <div className="events-icon">
                 <CalendarDays size={42} strokeWidth={1.3} />
               </div>
               <div>
                 <h2>
-                  Come for the ideas.
-                  <br />
-                  <span>Stay for the people.</span>
+                  Next session <span>to be announced.</span>
                 </h2>
                 <p>
-                  Make time for the conversations that move your work forward.
-                  Our community makes room for technical talks, shared learning,
-                  and project discussions. Bring something you are exploring, a
-                  challenge you are facing, or simply your curiosity.
+                  No dates are confirmed yet. Join Discord for community
+                  updates, or propose a topic you would like to share.
                 </p>
-                <p>
-                  New sessions will appear here once dates are confirmed. Have a
-                  topic to share? Get in touch to start a conversation.
-                </p>
-                <External>Follow announcements</External>
+                <External href={discord}>Discuss a session on Discord</External>
               </div>
               <span className="events-index">DATES / TO BE ANNOUNCED</span>
             </div>
@@ -593,7 +619,7 @@ function App() {
         <section className="section community-section" id="community">
           <div className="container">
             <Label number="05 / COMMUNITY">PEOPLE ARE THE POINT</Label>
-            <div className="split-intro" data-reveal>
+            <div className="split-intro">
               <h2>
                 Find your people.
                 <br />
@@ -601,18 +627,17 @@ function App() {
               </h2>
               <div>
                 <p>
-                  Ask for help, share what you know, and work alongside people
-                  who take the craft seriously. Our Discord has spaces for
-                  learning, collaboration, mentorship, and the everyday
-                  conversations between them.
+                  New to coding or already building? You can join from Rwanda or
+                  anywhere else. Start in #introductions, share what you are
+                  learning, then bring a question or idea to the community.
                 </p>
                 <MagneticLink
                   className="button button-blue"
-                  href={github}
+                  href={discord}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Explore community links <ArrowUpRight size={17} />
+                  Join our Discord <ArrowUpRight size={17} />
                 </MagneticLink>
               </div>
             </div>
@@ -648,13 +673,13 @@ function App() {
             </div>
             <div className="founder-grid">
               {founders.map((f) => (
-                <article className="founder-card" key={f.name} data-reveal>
-                  <div className="founder-photo">
-                    <img
-                      src={photo(f.image)}
-                      alt={`${f.name === "Edouard" ? "Illustration" : "Portrait"} supplied for ${f.name}`}
-                      loading="lazy"
-                    />
+                <article className="founder-card" key={f.name}>
+                  <div className="founder-monogram" aria-hidden="true">
+                    {f.name
+                      .split(" ")
+                      .map((part) => part[0])
+                      .slice(0, 2)
+                      .join("")}
                   </div>
                   <div className="founder-meta">
                     <span>{f.role}</span>
@@ -666,7 +691,7 @@ function App() {
                 </article>
               ))}
             </div>
-            <div className="mentorship-panel" data-reveal>
+            <div className="mentorship-panel">
               <div>
                 <span className="channel-label">MENTORSHIP & FEEDBACK</span>
                 <h3>Learn with people who build.</h3>
@@ -675,8 +700,13 @@ function App() {
                   what you are working on, what you have tried, and where you
                   need a second perspective.
                 </p>
-                <a className="text-link" href="#contact">
-                  Ask about mentorship <ArrowUpRight size={17} />
+                <a
+                  className="text-link"
+                  href={discord}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Ask about mentorship on Discord <ArrowUpRight size={17} />
                 </a>
               </div>
               <div className="mentorship-topics">
@@ -709,7 +739,7 @@ function App() {
             </div>
             <div className="discord-panel">
               <div className="discord-intro">
-                <span>INSIDE THE COMMUNITY</span>
+                <span>A PREVIEW OF OUR DISCORD CHANNELS</span>
                 <h3>
                   There is a place
                   <br />
@@ -718,8 +748,10 @@ function App() {
                 <p>
                   Find a conversation that meets you where you are. Introduce
                   yourself, ask for a second pair of eyes, or share something
-                  you are proud to have built.
+                  you are proud to have built. This is a preview; join the
+                  server to open the channels.
                 </p>
+                <External href={discord}>Join our Discord</External>
               </div>
               <div className="channel-groups">
                 <div>
@@ -751,38 +783,22 @@ function App() {
         <section className="section journal-section" id="blog">
           <div className="container">
             <Label number="06 / JOURNAL">IDEAS, SHARED OPENLY</Label>
-            <div className="split-intro" data-reveal>
+            <div className="journal-update">
               <h2>
-                What we learn
-                <br />
-                <span>is worth sharing.</span>
+                Community writing <span>is coming.</span>
               </h2>
-              <div>
-                <p>
-                  The most useful lessons often happen between the first attempt
-                  and the working version. This is a space for those stories:
-                  technical decisions, experiments, and things we would do
-                  differently next time.
-                </p>
-                <p>
-                  Our first articles are still ahead. Have a lesson worth
-                  sharing? Bring your idea to the community and help shape the
-                  journal.
-                </p>
-                <External>Explore community work</External>
-              </div>
-            </div>
-            <div className="journal-foot">
-              <span>ARTICLES COMING SOON</span>
-              <span>CONNECTED BY CODE</span>
-              <span>BUILT IN THE OPEN</span>
+              <p>
+                No articles are published yet. Have a technical lesson or
+                project story to share? Pitch your idea in Discord.
+              </p>
+              <External href={discord}>Propose an article</External>
             </div>
           </div>
         </section>
         <section className="section partners-section" id="partners">
           <div className="container">
             <Label number="07 / PARTNERSHIPS">WORK WITH CODESOCIETY</Label>
-            <div className="split-intro" data-reveal>
+            <div className="split-intro">
               <h2>
                 Let's build
                 <br />
@@ -800,7 +816,7 @@ function App() {
                   who it could help.
                 </p>
                 <MagneticLink className="button button-ink" href="#contact">
-                  Start a conversation <ArrowUpRight size={17} />
+                  Start a conversation <ArrowRight size={17} />
                 </MagneticLink>
               </div>
             </div>
@@ -809,7 +825,7 @@ function App() {
         <section className="section contact-section" id="contact">
           <div className="container">
             <Label number="08 / CONTACT">START HERE</Label>
-            <div className="split-intro" data-reveal>
+            <div className="split-intro">
               <h2>
                 Have an idea?
                 <br />
@@ -817,9 +833,10 @@ function App() {
               </h2>
               <div>
                 <p>
-                  Whether you want to join, contribute, share a session, or
-                  explore a partnership, start with a hello. Tell us a little
-                  about yourself and what you would like to make happen.
+                  For partnerships, session proposals, or community questions,
+                  contact CodeSociety on WhatsApp. Include your idea and who it
+                  could help. For learning and project discussions, join
+                  Discord.
                 </p>
                 <a
                   className="contact-link"
@@ -829,6 +846,7 @@ function App() {
                 >
                   Chat on WhatsApp <ArrowUpRight size={25} />
                 </a>
+                <External href={discord}>Join our Discord</External>
                 <p className="contact-detail">+250 791 980 789 · CodeSociety</p>
               </div>
             </div>
@@ -852,6 +870,10 @@ function App() {
               <a href="#projects">Open source</a>
               <a href="#community">Community</a>
               <a href="#contact">Contact</a>
+              <a href="#partners">Partnerships</a>
+              <a href="#blog">Journal status</a>
+              <a href="/code-of-conduct.html">Code of conduct</a>
+              <a href="/privacy.html">Privacy</a>
             </div>
             <nav className="social-links" aria-label="Social media">
               <span>FOLLOW CODESOCIETY</span>
@@ -865,19 +887,11 @@ function App() {
               >
                 LinkedIn <small>CodeSociety</small>
               </a>
-              <a
-                href="https://x.com/KodeSociety"
-                target="_blank"
-                rel="noreferrer"
-              >
-                X <small>@KodeSociety · unverified</small>
+              <a href={discord} target="_blank" rel="noreferrer">
+                Join our Discord <ArrowUpRight size={16} />
               </a>
-              <a
-                href="https://www.instagram.com/kodesociety/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Instagram <small>@KodeSociety · unverified</small>
+              <a href={github} target="_blank" rel="noreferrer">
+                GitHub <ArrowUpRight size={16} />
               </a>
             </nav>
             <a className="footer-return" href="#home">
