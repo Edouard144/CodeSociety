@@ -409,7 +409,10 @@ h2 {
 }
 .about-section .split-intro {
   align-items: start;
-  padding-block: var(--content-space);
+  padding-block: clamp(32px, 3vw, 40px) clamp(24px, 2.5vw, 32px);
+}
+.about-section .split-intro > div > p {
+  margin-bottom: 16px;
 }
 .about-principles {
   display: grid;
@@ -1447,7 +1450,10 @@ h2 {
   text-underline-offset: 8px;
 }
 .hero {
-  padding-block: clamp(28px, 4vw, 56px);
+  padding-block: clamp(28px, 4vw, 56px) clamp(32px, 3vw, 40px);
+}
+.about-section {
+  padding-top: clamp(48px, 4.2vw, 56px);
 }
 .hero-copy {
   min-width: 0;
@@ -1464,7 +1470,7 @@ h2 {
   margin-top: 24px;
 }
 .hero-scene {
-  align-self: center;
+  align-self: end;
 }
 .hero-scene img {
   aspect-ratio: 16 / 9;
@@ -1587,6 +1593,9 @@ h2 {
   }
 }
 @media (max-width: 760px) {
+  .about-section {
+    padding-top: clamp(36px, 5vw, 40px);
+  }
   .hero h1 {
     font-size: clamp(38px, 8.5vw, 60px);
     letter-spacing: -0.04em;

@@ -432,14 +432,13 @@ function App() {
               </h2>
               <div>
                 <p className="lead">
-                  CodeSociety is a community for people who want to get better
-                  at their craft and make technology that matters.
+                  Get better at your craft by building useful technology with
+                  other developers.
                 </p>
                 <p>
-                  Founded in Rwanda and shaped by people around the world, we
-                  create space for practical learning, open collaboration, and
-                  honest exchange. You can arrive with a question, an idea, or a
-                  project. There is always a way to contribute.
+                  Founded in Rwanda and open to the world. Bring a question, an
+                  idea, or a project to learn, collaborate, and exchange
+                  feedback.
                 </p>
                 <a className="text-link" href="#community">
                   Meet the community <ArrowRight size={17} />
