@@ -86,4 +86,10 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull r
 
 Contact CodeSociety on [WhatsApp: +250 791 980 789](https://wa.me/250791980789).
 
-The Discord channel directory is based on the channels shared by the community. An official invite URL has not been supplied yet, so community membership links currently point to GitHub. Contact inquiries go directly to WhatsApp.
+The Discord channel directory is based on the channels shared by the community. Membership links open the official [Discord invite](https://discord.gg/AhUb9sYtF). Contact inquiries go directly to WhatsApp.
+
+## Homepage content and rendering
+
+The founder is TUYUBAHE Edouard. Team cards use name-based monograms until approved, consistently styled portraits are available. Unconfirmed X and Instagram links are omitted. Events and articles show their current availability without sample activity.
+
+The production build prerenders the React homepage into `dist/index.html`; the browser hydrates the same component. Public contribution guidance is always available even when the live GitHub project request fails. The `.github` repository is presented as guidance, not a software project. No browser cache or analytics is used. Crawl files and standalone privacy and conduct pages are included in `public/`.
